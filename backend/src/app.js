@@ -12,8 +12,12 @@ const app = express();
 
 //#region Normal Midlleware
 
+console.log('Request incoming');
+
 app.use(express.json());
 app.use(cors({ origin: '*' }));
+
+console.log('Request incoming after origin');
 
 //#endregion
 
@@ -25,12 +29,18 @@ app.get('/api/health', (req, res) => {
   res.send('Habit tracker API is running');
 });
 
+console.log('Request incoming after health');
+
 // Public routes
 
 app.use('/api/auth', authRoutes);
 
+console.log('Request incoming after login');
+
 // Protect routes
 app.use(authMiddleware);
+
+console.log('Request incoming after auth middleware');
 
 app.use('/api/categories', categoryRoutes);
 app.use('/api/habits', habitRoutes);
