@@ -14,8 +14,16 @@ const app = express();
 
 console.log('Request incoming');
 
+const corsOptions = {
+  origin: '*',
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+};
+app.use(cors(corsOptions));
+app.options('*', cors(corsOptions));
+// app.use(cors({ origin: '*' }));
+
 app.use(express.json());
-app.use(cors({ origin: '*' }));
 
 console.log('Request incoming after origin');
 
@@ -35,17 +43,15 @@ console.log('Request incoming after health');
 
 app.use('/api/auth', authRoutes);
 
-console.log('Request incoming after login');
+console.log('Request incoming after auth');
 
 // Protect routes
-// app.use(authMiddleware);
+app.use(authMiddleware);
 
-console.log('Request incoming after auth middleware');
-
-app.use('/api/categories', authMiddleware, categoryRoutes);
-app.use('/api/habits', authMiddleware, habitRoutes);
-app.use('/api/tasks', authMiddleware, taskRoutes);
-app.use('/api/users', authMiddleware, userRoutes);
+app.use('/api/categories', categoryRoutes);
+app.use('/api/habits', habitRoutes);
+app.use('/api/tasks', taskRoutes);
+app.use('/api/users', userRoutes);
 
 //#endregion
 
