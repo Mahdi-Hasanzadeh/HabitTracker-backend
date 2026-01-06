@@ -38,14 +38,14 @@ app.use('/api/auth', authRoutes);
 console.log('Request incoming after login');
 
 // Protect routes
-app.use(authMiddleware);
+// app.use(authMiddleware);
 
 console.log('Request incoming after auth middleware');
 
-app.use('/api/categories', categoryRoutes);
-app.use('/api/habits', habitRoutes);
-app.use('/api/tasks', taskRoutes);
-app.use('/api/users', userRoutes);
+app.use('/api/categories', authMiddleware, categoryRoutes);
+app.use('/api/habits', authMiddleware, habitRoutes);
+app.use('/api/tasks', authMiddleware, taskRoutes);
+app.use('/api/users', authMiddleware, userRoutes);
 
 //#endregion
 
