@@ -12,20 +12,8 @@ const app = express();
 
 //#region Normal Midlleware
 
-console.log('Request incoming');
-
-const corsOptions = {
-  origin: '*',
-  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization'],
-};
-app.use(cors(corsOptions));
-app.options('*', cors(corsOptions));
-// app.use(cors({ origin: '*' }));
-
 app.use(express.json());
-
-console.log('Request incoming after origin');
+app.use(cors({ origin: '*' }));
 
 //#endregion
 
@@ -37,21 +25,17 @@ app.get('/api/health', (req, res) => {
   res.send('Habit tracker API is running');
 });
 
-console.log('Request incoming after health');
-
 // Public routes
 
 app.use('/api/auth', authRoutes);
 
-console.log('Request incoming after auth');
-
 // Protect routes
-app.use(authMiddleware);
+// app.use(authMiddleware);
 
-app.use('/api/categories', categoryRoutes);
-app.use('/api/habits', habitRoutes);
-app.use('/api/tasks', taskRoutes);
-app.use('/api/users', userRoutes);
+app.use('/api/categories', authMiddleware, categoryRoutes);
+app.use('/api/habits', authMiddleware, habitRoutes);
+app.use('/api/tasks', authMiddleware, taskRoutes);
+app.use('/api/users', authMiddleware, userRoutes);
 
 //#endregion
 
